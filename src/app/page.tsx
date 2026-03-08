@@ -26,17 +26,15 @@ export default function TodoApp() {
     else setTodos(data as Todo[]);
   }
 
-  // Funzione per cambiare lo stato completato/non completato
   async function toggleTodo(id: number, is_completed: boolean) {
     const { error } = await supabase
       .from("todos")
-      .update({ is_completed: !is_completed }) // Inverte lo stato attuale
+      .update({ is_completed: !is_completed })
       .eq("id", id);
 
     if (error) {
       console.error("Errore aggiornamento:", error.message);
     } else {
-      // Aggiorna lo stato locale per riflettere il cambiamento nella UI
       setTodos(
         todos.map((t) =>
           t.id === id ? { ...t, is_completed: !is_completed } : t,
