@@ -3,6 +3,9 @@
 import { useState, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { Todo } from "@/types/todo";
+import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Button } from "@/components/ui/button";
 
 export default function TodoApp() {
   const supabase = createClient();
@@ -65,23 +68,24 @@ export default function TodoApp() {
   }
 
   return (
-    <main className="p-10 max-w-md mx-auto">
+    <main className="p-10 max-w-xl mx-auto">
       <h1 className="text-2xl font-bold mb-4 text-white">Cosa fare?</h1>
 
       <form onSubmit={addTodo} className="flex gap-2 mb-6">
-        <input
-          className="outline none focus:outline-none p-2 grow text-black rounded"
+        <Input
+          className="p-2 grow text-white placeholder:text-white/70 rounded focus-visible:ring-0 focus-visible:ring-transparent"
           type="text"
           value={newTask}
-          onChange={(e) => setNewTask(e.target.value)}
           placeholder="Cosa devi fare?"
+          onChange={(e) => setNewTask(e.target.value)}
         />
-        <button
+
+        <Button
           type="submit"
-          className="bg-blue-600 text-white p-2 rounded hover:bg-blue-700 transition"
+          className="bg-blue-600 text-white font-semibold p-2 rounded hover:bg-blue-700 transition"
         >
           Aggiungi
-        </button>
+        </Button>
       </form>
 
       <ul className="space-y-3">
@@ -91,12 +95,12 @@ export default function TodoApp() {
             className="flex justify-between items-center border-b border-gray-700 pb-2 gap-3"
           >
             <div className="flex items-center gap-3 overflow-hidden">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={todo.is_completed}
-                onChange={() => toggleTodo(todo.id, todo.is_completed)}
-                className="w-5 h-5 cursor-pointer accent-blue-500"
+                onClick={() => toggleTodo(todo.id, todo.is_completed)}
+                className="cursor-pointer accent-blue-500"
               />
+
               <span
                 className={`truncate ${todo.is_completed ? "line-through text-gray-500" : "text-white"}`}
               >
@@ -104,12 +108,13 @@ export default function TodoApp() {
               </span>
             </div>
 
-            <button
+            <Button
+              variant="destructive"
               onClick={() => deleteTodo(todo.id)}
-              className="text-red-500 hover:text-red-400 text-sm font-semibold shrink-0"
+              className="cursor-pointer"
             >
               Elimina
-            </button>
+            </Button>
           </li>
         ))}
       </ul>
